@@ -274,7 +274,7 @@ pub const Archive = struct {
     }
 };
 
-pub const Flags = packed struct(u32) {
+pub const Flags = bitpack struct(u32) {
     not_main_flash: bool,
     reserved: u11 = 0,
     file_container: bool,
