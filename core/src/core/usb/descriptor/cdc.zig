@@ -26,7 +26,7 @@ pub const Header = extern struct {
 };
 
 pub const CallManagement = extern struct {
-    pub const Capabilities = packed struct(u8) {
+    pub const Capabilities = bitpack struct(u8) {
         handles_call_mgmt: bool,
         call_mgmt_over_data: bool,
         reserved: u6 = 0,
@@ -54,7 +54,7 @@ pub const CallManagement = extern struct {
 };
 
 pub const AbstractControlModel = extern struct {
-    pub const Capabilities = packed struct(u8) {
+    pub const Capabilities = bitpack struct(u8) {
         /// Device supports the request combination of Set_Comm_Feature,
         /// Clear_Comm_Feature, and Get_Comm_Feature
         comm_feature: bool,

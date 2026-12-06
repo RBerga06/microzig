@@ -66,9 +66,9 @@ fn toggle_next(tog: u1) u1 {
 }
 
 // We use offset-based access for per-EP regs to keep helpers compact.
-const Reg_U32 = microzig.mmio.Mmio(packed struct(u32) { v: u32 = 0 });
-const Reg_U8 = microzig.mmio.Mmio(packed struct(u8) { v: u8 = 0 });
-pub const RegCtrl = microzig.mmio.Mmio(packed struct(u8) {
+const Reg_U32 = microzig.mmio.Mmio(bitpack struct(u32) { v: u32 = 0 });
+const Reg_U8 = microzig.mmio.Mmio(bitpack struct(u8) { v: u8 = 0 });
+pub const RegCtrl = microzig.mmio.Mmio(bitpack struct(u8) {
     /// bit mask of handshake response type for USB endpoint X receiving (OUT)
     RES: u2 = 0x0,
     /// expected data toggle flag of USB endpoint X receiving (OUT): 0=DATA0, 1=DATA1

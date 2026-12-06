@@ -446,27 +446,27 @@ pub const csr = struct {
     pub const dcsr = riscv32_common.csr.dcsr;
     pub const dpc = riscv32_common.csr.dpc;
 
-    pub const meiea = Csr(0xbe0, packed struct {
+    pub const meiea = Csr(0xbe0, bitpack struct {
         index: u5 = 0,
         reserved0: u11 = 0,
         window: u16 = 0,
     });
-    pub const meipa = Csr(0xbe1, packed struct {
+    pub const meipa = Csr(0xbe1, bitpack struct {
         index: u5 = 0,
         reserved0: u11 = 0,
         window: u16 = 0,
     });
-    pub const meifa = Csr(0xbe2, packed struct {
+    pub const meifa = Csr(0xbe2, bitpack struct {
         index: u5 = 0,
         reserved0: u11 = 0,
         window: u16 = 0,
     });
-    pub const meipra = Csr(0xbe3, packed struct {
+    pub const meipra = Csr(0xbe3, bitpack struct {
         index: u5 = 0,
         reserved0: u11 = 0,
         window: u16 = 0,
     });
-    pub const meinext = Csr(0xbe4, packed struct {
+    pub const meinext = Csr(0xbe4, bitpack struct {
         update: u1 = 0,
         reserved0: u1 = 0,
         irq: u9 = 0,

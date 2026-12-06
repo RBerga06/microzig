@@ -26,7 +26,7 @@ pub const AS5600 = struct {
         BURN = 0xFF,
     };
 
-    pub const Configuration = packed struct(u14) {
+    pub const Configuration = bitpack struct(u14) {
         PM: enum(u2) {
             nom = 0b00,
             lpm1 = 0b01,
@@ -69,7 +69,7 @@ pub const AS5600 = struct {
         WD: enum(u1) { off = 0, on = 1 } = .off,
     };
 
-    pub const Status = packed struct(u8) {
+    pub const Status = bitpack struct(u8) {
         reserved0: u3 = 0,
         // Magnet too strong
         MH: u1 = 0,

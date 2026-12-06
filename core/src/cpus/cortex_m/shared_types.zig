@@ -10,7 +10,7 @@ pub const CpuFlags = struct {
 };
 
 pub const scb = struct {
-    pub const SHCSR = packed struct(u32) {
+    pub const SHCSR = bitpack struct(u32) {
         /// [0]
         /// MemManage exception active bit, reads as 1 if exception is active.
         /// This bit is banked between Security states.
@@ -127,7 +127,7 @@ pub const scb = struct {
     };
 
     /// MemManage Fault Status Register
-    pub const MMFSR = packed struct(u8) {
+    pub const MMFSR = bitpack struct(u8) {
         /// Instruction access violation flag:
         ///     0 = no instruction access violation fault
         ///     1 = the processor attempted an instruction fetch from a location that does not permit execution.
@@ -171,7 +171,7 @@ pub const scb = struct {
     };
 
     /// BusFault Status Register
-    pub const BFSR = packed struct(u8) {
+    pub const BFSR = bitpack struct(u8) {
         /// Instruction bus error:
         ///     0 = no instruction bus error
         ///     1 = instruction bus error.
@@ -220,7 +220,7 @@ pub const scb = struct {
 
     };
 
-    pub const UFSR = packed struct(u16) {
+    pub const UFSR = bitpack struct(u16) {
         /// Undefined instruction UsageFault:
         /// 0 = no undefined instruction UsageFault
         /// 1 = the processor has attempted to execute an undefined instruction.
@@ -267,7 +267,7 @@ pub const scb = struct {
         _reserved0: u6, // [15:10], RW
     };
 
-    pub const HFSR = packed struct(u32) {
+    pub const HFSR = bitpack struct(u32) {
         /// Reserved.
         _reserved1: u1, // [0], RW
 

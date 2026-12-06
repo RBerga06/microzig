@@ -69,7 +69,7 @@ pub const ReceiveError = error{
     Timeout,
 };
 
-pub const ErrorStates = packed struct(u4) {
+pub const ErrorStates = bitpack struct(u4) {
     overrun_error: bool = false,
     noise_error: bool = false,
     parity_error: bool = false,

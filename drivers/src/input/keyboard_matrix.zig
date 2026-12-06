@@ -140,7 +140,7 @@ pub const Key = enum(u16) {
         return Encoding.from_key(key).column;
     }
 
-    const Encoding = packed struct(u16) {
+    const Encoding = bitpack struct(u16) {
         column: u8,
         row: u8,
 

@@ -515,7 +515,7 @@ pub const csr = struct {
     /// Examples:
     /// - 0xDC68D841 - WCH-V2A
     /// - 0xDC68D886 - WCH-V4F
-    pub const marchid = Csr(0xF12, packed struct(u32) {
+    pub const marchid = Csr(0xF12, bitpack struct(u32) {
         version: u4 = 0,
         serial: u5 = 0,
         arch: u5 = 0,
@@ -525,7 +525,7 @@ pub const csr = struct {
         vendor0: u5 = 0, // 'W'
         reserved: u1 = 0,
     });
-    pub const mimpid = Csr(0xF13, packed struct(u32) {
+    pub const mimpid = Csr(0xF13, bitpack struct(u32) {
         reserved0: u16 = 0,
         vendor2: u5 = 0, // 'H'
         vendor1: u5 = 0, // 'C'
@@ -534,7 +534,7 @@ pub const csr = struct {
     });
 
     /// Layout shared by `mstatus` and its user-accessible alias `uacces_mstatus`.
-    pub const MStatus = packed struct(u32) {
+    pub const MStatus = bitpack struct(u32) {
         pub const FS = enum(u2) {
             /// Floating-point unit status
             off = 0b00,
@@ -565,14 +565,14 @@ pub const csr = struct {
 
     /// Machine Mode Status Register
     pub const mstatus = Csr(0x300, MStatus);
-    pub const misa = Csr(0x301, packed struct(u32) {
+    pub const misa = Csr(0x301, bitpack struct(u32) {
         extensions: u26 = 0,
         reserved26: u4 = 0,
         // Machine work length. 1 => 32 bit
         mxl: u2 = 1,
     });
     /// Machine Mode Exception Base Address Register
-    pub const mtvec = Csr(0x305, packed struct(u32) {
+    pub const mtvec = Csr(0x305, bitpack struct(u32) {
         /// [0] Mode 0
         /// Interrupt or exception entry address mode selection.
         /// 0: Use of the uniform entry address.
@@ -611,7 +611,7 @@ pub const csr = struct {
     // NOTE: QingKeV4F only
     pub const fflags = riscv32_common.csr.fflags;
     pub const frm = riscv32_common.csr.frm;
-    pub const fcsr = Csr(0x003, packed struct(u32) {
+    pub const fcsr = Csr(0x003, bitpack struct(u32) {
         nx: u1 = 0,
         uf: u1 = 0,
         of: u1 = 0,
@@ -633,7 +633,7 @@ pub const csr = struct {
     pub const uacces_mstatus = Csr(0x800, MStatus);
     pub const intsyscr = Csr(0x804, cpu_impl.csr_types.intsyscr);
     pub const corecfgr = Csr(0xBC0, u32);
-    pub const cstrcr = Csr(0xBC2, packed struct(u32) {
+    pub const cstrcr = Csr(0xBC2, bitpack struct(u32) {
         reserved0: u1 = 0,
         icddisable: u1 = 0,
         reserved2: u22 = 0,
@@ -642,13 +642,13 @@ pub const csr = struct {
         reserved26: u6 = 0,
     });
     pub const cpmpocr = Csr(0xBC3, u32);
-    pub const cmcr = Csr(0xBD0, packed struct(u32) {
+    pub const cmcr = Csr(0xBD0, bitpack struct(u32) {
         opcode: u2 = 0,
         idxmode: u1 = 0,
         reserved3: u2 = 0,
         vaddr: u27 = 0,
     });
-    pub const cinfor = Csr(0xFC0, packed struct(u32) {
+    pub const cinfor = Csr(0xFC0, bitpack struct(u32) {
         iclinesize: u2 = 0,
         icszie: u3 = 0,
         icway: u2 = 0,

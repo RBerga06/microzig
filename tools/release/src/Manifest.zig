@@ -14,7 +14,7 @@ const std = @import("std");
 const Allocator = std.mem.Allocator;
 const Ast = std.zig.Ast;
 
-const Fingerprint = packed struct(u64) {
+const Fingerprint = bitpack struct(u64) {
     id: u32,
     checksum: u32,
 };

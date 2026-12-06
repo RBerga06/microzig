@@ -20,7 +20,7 @@ pub const Sense = enum(u3) {
     level = 0x5,
 };
 
-pub const Pin = packed struct(u5) {
+pub const Pin = bitpack struct(u5) {
     index: u3,
     port: Port,
 

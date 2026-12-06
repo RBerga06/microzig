@@ -1,7 +1,7 @@
 const std = @import("std");
 
 pub fn EndianInt(comptime T: type, e: std.lang.Endian) type {
-    return packed struct(T) {
+    return bitpack struct(T) {
         raw: T,
 
         pub fn from(val: T) @This() {

@@ -24,7 +24,7 @@ pub const VoltRegulatorMode = enum(u1) {
     off,
 };
 
-pub const Events = packed struct(u2) {
+pub const Events = bitpack struct(u2) {
     Standby: bool = false,
     Wakeup: bool = false,
 };

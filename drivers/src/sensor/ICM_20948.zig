@@ -286,7 +286,7 @@ pub fn ICM_20948(comptime options: Options) type {
             mag_i2c_mst_odr_config: u8 = 2,
         };
 
-        const user_ctrl = packed struct(u8) {
+        const user_ctrl = bitpack struct(u8) {
             reserved_0: u1,
             I2C_MST_RST: u1,
             SRAM_RST: u1,
@@ -297,7 +297,7 @@ pub fn ICM_20948(comptime options: Options) type {
             DMP_EN: u1,
         };
 
-        const pwr_mgmt_1 = packed struct(u8) {
+        const pwr_mgmt_1 = bitpack struct(u8) {
             CLKSEL: u3 = 0,
             TEMP_DIS: u1 = 0,
             reserved_4: u1 = 0,
@@ -306,13 +306,13 @@ pub fn ICM_20948(comptime options: Options) type {
             DEVICE_RESET: bool = false,
         };
 
-        const pwr_mgmt_2 = packed struct(u8) {
+        const pwr_mgmt_2 = bitpack struct(u8) {
             DISABLE_GYRO: enum(u3) { disable = 0b111, enable = 0b000 } = .enable,
             DISABLE_ACCEL: enum(u3) { disable = 0b111, enable = 0b000 } = .enable,
             reserved_6: u2 = 0,
         };
 
-        const lp_config = packed struct(u8) {
+        const lp_config = bitpack struct(u8) {
             reserved_0: u4,
             GYRO_CYCLE: u1,
             ACCEL_CYCLE: u1,
@@ -320,14 +320,14 @@ pub fn ICM_20948(comptime options: Options) type {
             reserved_7: u1,
         };
 
-        const i2c_mst_ctrl = packed struct(u8) {
+        const i2c_mst_ctrl = bitpack struct(u8) {
             i2c_mst_clk: u4 = 0,
             i2c_mst_p_nsr: u1 = 0,
             reserved_5: u2 = 0,
             mult_mst_en: u1 = 0,
         };
 
-        const i2c_slv0_ctrl = packed struct(u8) {
+        const i2c_slv0_ctrl = bitpack struct(u8) {
             i2c_slv0_leng: u4 = 0,
             i2c_slv0_grp: u1 = 0,
             i2c_slv0_reg_dis: u1 = 0,
@@ -529,7 +529,7 @@ pub fn ICM_20948(comptime options: Options) type {
         }
 
         pub fn configure_accelerometer(self: *Self, config: Config) Error!void {
-            const reg = packed struct(u8) {
+            const reg = bitpack struct(u8) {
                 ACCEL_FCHOICE: u1,
                 ACCEL_FS_SEL: u2,
                 ACCEL_DLPFCFG: u3,
@@ -558,7 +558,7 @@ pub fn ICM_20948(comptime options: Options) type {
             });
         }
 
-        const AccelDataUnscaled = packed struct {
+        const AccelDataUnscaled = bitpack struct {
             x: i16 = 0,
             y: i16 = 0,
             z: i16 = 0,
@@ -601,7 +601,7 @@ pub fn ICM_20948(comptime options: Options) type {
         }
 
         pub fn configure_gyroscope(self: *Self, config: Config) Error!void {
-            const reg = packed struct(u8) {
+            const reg = bitpack struct(u8) {
                 GYRO_FCHOICE: u1,
                 GYRO_FS_SEL: u2,
                 GYRO_DLPFCFG: u3,
@@ -622,7 +622,7 @@ pub fn ICM_20948(comptime options: Options) type {
             });
         }
 
-        const GyroDataUnscaled = packed struct {
+        const GyroDataUnscaled = bitpack struct {
             x: i16 = 0,
             y: i16 = 0,
             z: i16 = 0,
@@ -671,7 +671,7 @@ pub fn ICM_20948(comptime options: Options) type {
         };
 
         pub fn get_accel_gyro_data(self: *Self) Error!SixDofData {
-            var raw_data = packed struct {
+            var raw_data = bitpack struct {
                 accel: AccelDataUnscaled = .{},
                 gyro: GyroDataUnscaled = .{},
                 temp: i16 = 0,
@@ -704,7 +704,7 @@ pub fn ICM_20948(comptime options: Options) type {
 
         pub fn get_accel_gyro_mag_data(self: *Self) Error!NineDofData {
             try self.mag_set_sensor_read();
-            var raw_data = packed struct {
+            var raw_data = bitpack struct {
                 accel: AccelDataUnscaled = .{},
                 gyro: GyroDataUnscaled = .{},
                 temp: i16 = 0,
@@ -850,7 +850,7 @@ pub fn ICM_20948(comptime options: Options) type {
             try self.modify_reg(.{ .bank0 = .user_ctrl }, user_ctrl, .{ .I2C_MST_RST = 1 });
         }
 
-        const MagDataUnscaled = packed struct {
+        const MagDataUnscaled = bitpack struct {
             status1: u8 = 0,
             x: i16 = 0,
             y: i16 = 0,

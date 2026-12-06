@@ -130,7 +130,7 @@ pub inline fn wfe(comptime chip: anytype) void {
 }
 
 pub const csr_types = struct {
-    pub const intsyscr = packed struct(u32) {
+    pub const intsyscr = bitpack struct(u32) {
         /// [0] Hardware Prologue/Epilogue (HPE) enable
         /// NOTE: Probably not supported by the Zig compiler. Would require
         /// __attribute__((interrupt("WCH-Interrupt-fast"))).

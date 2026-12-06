@@ -58,7 +58,7 @@ pub const Pull = enum {
 
 // NOTE: With this current setup, every time we want to do anythting we go through a switch
 //       Do we want this?
-pub const Pin = packed struct(u8) {
+pub const Pin = bitpack struct(u8) {
     number: u4,
     port: u3,
     padding: u1 = 0,

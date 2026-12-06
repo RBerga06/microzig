@@ -110,7 +110,7 @@ pub const Configuration = extern struct {
     /// - Bit 5 indicates that the device can signal remote wakeup of the host
     /// (like a keyboard).
     /// - The rest are reserved and should be zero.
-    pub const Attributes = packed struct(u8) {
+    pub const Attributes = bitpack struct(u8) {
         reserved: u5 = 0,
         can_remote_wakeup: bool = false,
         self_powered: bool,
@@ -169,7 +169,7 @@ pub const String = struct {
 
 /// Describes an endpoint within an interface
 pub const Endpoint = extern struct {
-    pub const Attributes = packed struct(u8) {
+    pub const Attributes = bitpack struct(u8) {
         pub const Synchronisation = enum(u2) {
             none = 0,
             asynchronous = 1,

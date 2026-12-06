@@ -210,7 +210,7 @@ pub const Discontinuous = struct {
     length: u3 = 1, //default length is 1
 };
 
-pub const Flags = packed struct(u5) {
+pub const Flags = bitpack struct(u5) {
     watchdog: bool = false,
     regular_eoc: bool = false,
     injected_eoc: bool = false,

@@ -18,7 +18,7 @@ pub const SystemControlBlock = extern struct {
     /// CPUID Base Register.
     CPUID: u32,
     /// Interrupt Control and State Register.
-    ICSR: mmio.Mmio(packed struct(u32) {
+    ICSR: mmio.Mmio(bitpack struct(u32) {
         /// Contains the active exception number:
         /// 0 = Thread mode
         /// Nonzero = The exception number[a] of the currently active exception.
@@ -109,7 +109,7 @@ pub const SystemControlBlock = extern struct {
     /// Vector Table Offset Register.
     VTOR: u32,
     /// Application Interrupt and Reset Control Register.
-    AIRCR: mmio.Mmio(packed struct {
+    AIRCR: mmio.Mmio(bitpack struct {
         reserved0: u1 = 0,
         /// Reserved for debug use. This bit reads as 0. When writing to the register you must
         /// write 0 to this bit, otherwise behavior is Unpredictable.
@@ -160,7 +160,7 @@ pub const SystemControlBlock = extern struct {
         VECTKEY: u16,
     }),
     /// System Control Register.
-    SCR: mmio.Mmio(packed struct(u32) {
+    SCR: mmio.Mmio(bitpack struct(u32) {
         reserved0: u1 = 0,
         /// Indicates sleep-on-exit when returning from Handler mode to Thread mode:
         /// 0 = do not sleep when returning to Thread mode.
@@ -192,7 +192,7 @@ pub const SystemControlBlock = extern struct {
         reserved1: u27 = 0,
     }),
     /// Configuration and Control Register.
-    CCR: mmio.Mmio(packed struct(u32) {
+    CCR: mmio.Mmio(bitpack struct(u32) {
         reserved0: u1 = 0,
         /// User set pending determines if unprivileged access to the STIR generates a fault.
         USERSETMPEND: u1,
@@ -221,7 +221,7 @@ pub const SystemControlBlock = extern struct {
     /// System Handler Control and State Register.
     SHCSR: mmio.Mmio(shared.scb.SHCSR),
     /// Configurable Fault Status Register.
-    CFSR: mmio.Mmio(packed struct(u32) {
+    CFSR: mmio.Mmio(bitpack struct(u32) {
         /// MemManage Fault Register.
         MMFSR: shared.scb.MMFSR,
         /// BusFault Status Register.
@@ -240,7 +240,7 @@ pub const SystemControlBlock = extern struct {
     _AFSR: u32,
     reserved1: [18]u32,
     /// Coprocessor Access Control Register.
-    CPACR: mmio.Mmio(packed struct(u32) {
+    CPACR: mmio.Mmio(bitpack struct(u32) {
         CP0: Privilege,
         CP1: Privilege,
         CP2: Privilege,
@@ -269,7 +269,7 @@ pub const SystemControlBlock = extern struct {
 };
 
 pub const FloatingPointUnit = extern struct {
-    FPCCR: mmio.Mmio(packed struct(u32) {
+    FPCCR: mmio.Mmio(bitpack struct(u32) {
         LSPACT: u1,
         USER: u1,
         S: u1,
@@ -382,7 +382,7 @@ pub const SecurityAttributionUnit = extern struct {
 
 pub const MemoryProtectionUnit = extern struct {
     /// MPU Type Register.
-    TYPE: mmio.Mmio(packed struct(u32) {
+    TYPE: mmio.Mmio(bitpack struct(u32) {
         /// Indicates support for unified or separate instructions and data address regions.
         SEPARATE: u1,
         reserved0: u7 = 0,
@@ -391,7 +391,7 @@ pub const MemoryProtectionUnit = extern struct {
         reserved1: u16 = 0,
     }),
     /// MPU Control Register.
-    CTRL: mmio.Mmio(packed struct(u32) {
+    CTRL: mmio.Mmio(bitpack struct(u32) {
         /// Enables the MPU
         ENABLE: u1,
         /// Enables of operation of MPU during HardFault and MNIHandlers.
@@ -401,7 +401,7 @@ pub const MemoryProtectionUnit = extern struct {
         reserved0: u29 = 0,
     }),
     /// MPU Region Number Register.
-    RNR: mmio.Mmio(packed struct(u32) {
+    RNR: mmio.Mmio(bitpack struct(u32) {
         /// Indicates the memory region accessed by MPU RBAR and PMU RLAR.
         REGION: u8,
         reserved0: u24 = 0,
@@ -429,7 +429,7 @@ pub const MemoryProtectionUnit = extern struct {
     MPU_MAIR1: u32,
 
     /// MPU Region Address Register format.
-    pub const RBAR_Register = mmio.Mmio(packed struct(u32) {
+    pub const RBAR_Register = mmio.Mmio(bitpack struct(u32) {
         /// Execute Never defines if code can be executed from this region.
         XN: u1,
         /// Access permissions.
@@ -442,7 +442,7 @@ pub const MemoryProtectionUnit = extern struct {
     });
 
     /// MPU Region Limit Address Register format.
-    pub const RLAR_Register = mmio.Mmio(packed struct(u32) {
+    pub const RLAR_Register = mmio.Mmio(bitpack struct(u32) {
         /// Enable the region.
         EN: u1,
         /// Attribute Index associates a set of attributes in the MPU MAIR0 and MPU MAIR1 fields.
@@ -460,7 +460,7 @@ pub const DebugControlBlock = extern struct {
     /// Careful when using .modify() on this register, you should always write
     /// the DBGKEY to the upper half of the register, otherwise the write will
     /// be ignored.
-    DHCSR: mmio.Mmio(packed struct(u32) {
+    DHCSR: mmio.Mmio(bitpack struct(u32) {
         /// Debug enable.
         C_DEBUGEN: u1,
         /// Core halt. When set to 1, halts the core.
@@ -477,11 +477,11 @@ pub const DebugControlBlock = extern struct {
         reserved1: u9 = 0,
 
         /// Upper 16 bits: write DBGKEY or read status flags
-        upper: packed union(u16) {
+        upper: bitpack union(u16) {
             /// Debug Key. Must be written as 0xA05F to enable writes to this register.
             DBGKEY: u16,
             /// Status flags (Read-Only).
-            status: packed struct(u16) {
+            status: bitpack struct(u16) {
                 /// Register ready status.
                 S_REGRDY: u1,
                 /// Core halt status.
@@ -509,7 +509,7 @@ pub const DebugControlBlock = extern struct {
         },
     }),
     /// Debug Core Register Selector Register
-    DCRSR: mmio.Mmio(packed struct(u32) {
+    DCRSR: mmio.Mmio(bitpack struct(u32) {
         /// Register selector.
         REGSEL: u8,
         reserved0: u8 = 0,
@@ -522,7 +522,7 @@ pub const DebugControlBlock = extern struct {
     /// Debug Core Register Data Register
     DCRDR: u32,
     /// Debug Exception and Monitor Control Register
-    DEMCR: mmio.Mmio(packed struct(u32) {
+    DEMCR: mmio.Mmio(bitpack struct(u32) {
         /// Vector catch on core reset.
         VC_CORERESET: u1,
         reserved0: u3 = 0,
@@ -563,7 +563,7 @@ pub const DebugControlBlock = extern struct {
         reserved3: u7 = 0,
     }),
     /// Debug Set Clear Exception and Monitor Control Register
-    DSCMECR: mmio.Mmio(packed struct(u32) {
+    DSCMECR: mmio.Mmio(bitpack struct(u32) {
         reserved0: u1 = 0,
         /// Set monitor pend.
         SET_MON_PEND: u1,
@@ -581,7 +581,7 @@ pub const DebugControlBlock = extern struct {
     /// Debug Authentication Control Register
     DAUTHCTRL: u32,
     /// Debug Security Control and Status Register
-    DSCSR: mmio.Mmio(packed struct(u32) {
+    DSCSR: mmio.Mmio(bitpack struct(u32) {
         /// Secure banked register select enable.
         SBRSELEN: u1,
         /// Secure banked register select.
@@ -597,7 +597,7 @@ pub const DebugControlBlock = extern struct {
 
 pub const DataWatchpointAndTrace = extern struct {
     /// Control Register
-    CTRL: mmio.Mmio(packed struct(u32) {
+    CTRL: mmio.Mmio(bitpack struct(u32) {
         /// Enables the Cycle Count Register (CYCCNT).
         CYCCNTENA: u1,
         /// Reload value for the Post-preset counter.
@@ -661,7 +661,7 @@ pub const DataWatchpointAndTrace = extern struct {
         COMP: u32,
         reserved: u32 = 0,
         /// Comparator Function Register
-        FUNCTION: mmio.Mmio(packed struct(u32) {
+        FUNCTION: mmio.Mmio(bitpack struct(u32) {
             /// Comparator function (e.g., PC value, data address, data value).
             FUNCTION: u4,
             reserved0: u1 = 0,

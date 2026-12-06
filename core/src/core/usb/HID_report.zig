@@ -93,7 +93,7 @@ pub const Ledcode = enum(u3) {
 
 /// Reports are a list of tagged ?i32 values. Encoding is variable-length.
 pub const Item = union(enum) {
-    pub const Header = packed struct(u8) {
+    pub const Header = bitpack struct(u8) {
         pub const Payload = enum(u2) {
             null = 0,
             i8 = 1,
@@ -166,7 +166,7 @@ pub const Item = union(enum) {
         }
     };
 
-    pub const InputOutput = packed struct(i8) {
+    pub const InputOutput = bitpack struct(i8) {
         constant: bool = false, // HID_DATA/HID_CONSTANT
         variable: bool = false, // HID_ARRAY/HID_VARIABLE
         relative: bool = false, // HID_ABSOLUTE/HID_RELATIVE

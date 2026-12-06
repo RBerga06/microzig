@@ -119,7 +119,7 @@ const TargetDescription = struct {
 };
 
 const Example = struct {
-    const Features = packed struct {
+    const Features = bitpack struct {
         flashless: bool = true,
         lwip: bool = false,
     };

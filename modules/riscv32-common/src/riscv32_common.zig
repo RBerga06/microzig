@@ -138,7 +138,7 @@ pub const csr = struct {
     pub const mhartid = Csr(0xF14, u32);
     pub const mconfigptr = Csr(0xF15, u32);
 
-    pub const mstatus = Csr(0x300, packed struct {
+    pub const mstatus = Csr(0x300, bitpack struct {
         pub const XS = enum(u2) {
             /// Extension unit status
             off = 0b00,
@@ -176,7 +176,7 @@ pub const csr = struct {
     pub const medeleg = Csr(0x302, u32);
     pub const mideleg = Csr(0x303, u32);
     pub const mie = Csr(0x304, u32);
-    pub const mtvec = Csr(0x305, packed struct {
+    pub const mtvec = Csr(0x305, bitpack struct {
         pub const Mode = enum(u2) {
             direct = 0b00,
             vectored = 0b01,
@@ -191,7 +191,7 @@ pub const csr = struct {
 
     pub const mscratch = Csr(0x340, u32);
     pub const mepc = Csr(0x341, u32);
-    pub const mcause = Csr(0x342, packed struct(u32) {
+    pub const mcause = Csr(0x342, bitpack struct(u32) {
         code: u31,
         is_interrupt: u1,
     });

@@ -6,7 +6,7 @@ pub const ASOS = microzig.chip.types.peripherals.bkp_v1.ASOS;
 pub const TPAL = microzig.chip.types.peripherals.bkp_v1.TPAL;
 
 const bkp_addr = @intFromPtr(bkp);
-const BKPData = packed struct(u32) {
+const BKPData = bitpack struct(u32) {
     data: u16,
     padding16: u16 = 0,
 };

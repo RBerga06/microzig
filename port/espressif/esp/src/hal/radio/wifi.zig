@@ -1248,7 +1248,7 @@ pub const c_patched = struct {
         sae_h2e_identifier: [32]u8 = std.mem.zeroes([32]u8),
 
         // NOTE: maybe a little more imagination
-        pub const Packed1 = packed struct(u32) {
+        pub const Packed1 = bitpack struct(u32) {
             rm_enabled: bool,
             btm_enabled: bool,
             mbo_enabled: bool,
@@ -1258,7 +1258,7 @@ pub const c_patched = struct {
             reserved: u26,
         };
 
-        pub const Packed2 = packed struct(u32) {
+        pub const Packed2 = bitpack struct(u32) {
             he_dcm_set: u1,
             he_dcm_max_constellation_tx: u2,
             he_dcm_max_constellation_rx: u2,
@@ -1303,7 +1303,7 @@ pub const c_patched = struct {
         vht_ch_freq1: u8 = std.mem.zeroes(u8),
         vht_ch_freq2: u8 = std.mem.zeroes(u8),
 
-        pub const Packed1 = packed struct(u32) {
+        pub const Packed1 = bitpack struct(u32) {
             phy_11b: u1,
             phy_11g: u1,
             phy_11n: u1,
@@ -1322,7 +1322,7 @@ pub const c_patched = struct {
         packed1: Packed1,
         bssid_index: u8,
 
-        pub const Packed1 = packed struct(u8) {
+        pub const Packed1 = bitpack struct(u8) {
             bss_color: u6,
             partial_bss_color: u1,
             bss_color_disabled: u1,

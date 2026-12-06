@@ -7,7 +7,7 @@ const hw = @import("hw.zig");
 
 pub const Mask =
     switch (chip) {
-        .RP2040 => packed struct(u32) {
+        .RP2040 => bitpack struct(u32) {
             pub inline fn only(tag: std.meta.FieldEnum(Mask)) Mask {
                 var empty = std.mem.zeroes(Mask);
                 @field(empty, @tagName(tag)) = true;
@@ -41,7 +41,7 @@ pub const Mask =
             usbctrl: bool = true,
             padding: u7 = 0,
         },
-        .RP2350 => packed struct(u32) {
+        .RP2350 => bitpack struct(u32) {
             pub inline fn only(tag: std.meta.FieldEnum(Mask)) Mask {
                 var empty = std.mem.zeroes(Mask);
                 @field(empty, @tagName(tag)) = true;

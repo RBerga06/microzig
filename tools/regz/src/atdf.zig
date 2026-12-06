@@ -444,7 +444,7 @@ fn infer_register_group_offset(ctx: *Context, node: xml.Node, struct_id: StructI
     var register_it = node.iterate(&.{}, &.{ "register", "register-group" });
 
     while (register_it.next()) |register_node| {
-        const offset_bytes = register_node.get_attribute_int(u64, "offset") catch continue orelse continue;
+        const offset_bytes = (register_node.get_attribute_int(u64, "offset") catch continue) orelse continue;
         min = @min(min, offset_bytes);
     }
 

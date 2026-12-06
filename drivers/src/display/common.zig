@@ -1,6 +1,6 @@
 const std = @import("std");
 
-pub const I2C_ControlByte = packed struct(u8) {
+pub const I2C_ControlByte = bitpack struct(u8) {
     zero: u6 = 0,
 
     /// The D/C# bit determines the next data byte is acted as a command or a data. If the D/C# bit is

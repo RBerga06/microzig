@@ -311,7 +311,7 @@ pub const SetupRequest = enum(u8) {
 };
 
 pub const DeviceStatus = extern struct {
-    const Flags = packed struct(u8) {
+    const Flags = bitpack struct(u8) {
         self_powered: bool,
         remote_wakeup: bool,
         reserved: u6 = 0,
@@ -341,7 +341,7 @@ pub const Dir = enum(u1) {
     in = 1,
 };
 
-pub const Endpoint = packed struct(u8) {
+pub const Endpoint = bitpack struct(u8) {
     // There are up to 15 endpoints for each direction.
     pub const Num = enum(u4) {
         ep0 = 0,
@@ -375,7 +375,7 @@ pub const Endpoint = packed struct(u8) {
     }
 };
 
-pub const RequestType = packed struct(u8) {
+pub const RequestType = bitpack struct(u8) {
     recipient: Recipient,
     type: Type,
     direction: Dir,
@@ -400,7 +400,7 @@ pub const RequestType = packed struct(u8) {
 };
 
 /// Layout of an 8-byte USB SETUP packet.
-pub const SetupPacket = packed struct(u64) {
+pub const SetupPacket = bitpack struct(u64) {
     /// Request metadata: recipient, type, direction.
     request_type: RequestType,
     /// Request. Standard setup requests are in the `SetupRequest` enum.
@@ -430,7 +430,7 @@ pub const SetupPacket = packed struct(u64) {
     }
 
     /// A grouping of the first two fields so we can switch on them.
-    pub const StandardRequest = packed struct(u16) {
+    pub const StandardRequest = bitpack struct(u16) {
         recipient: RequestType.Recipient,
         type: RequestType.Type = .standard,
         direction: Dir,
@@ -460,7 +460,7 @@ pub const SetupPacket = packed struct(u64) {
 
 /// Represents USB or device version, in binary coded decimal.
 pub const Version = extern struct {
-    pub const DigitPair = packed struct(u8) {
+    pub const DigitPair = bitpack struct(u8) {
         low: u4,
         high: u4,
 

@@ -672,7 +672,7 @@ test "CircularBuffer bounds" {
 
 pub fn IntFracDiv(int_bits: comptime_int, frac_bits: comptime_int) type {
     const FixedPoint = @Int(.unsigned, int_bits + frac_bits);
-    return packed struct(FixedPoint) {
+    return bitpack struct(FixedPoint) {
         pub const Int = @Int(.unsigned, int_bits);
         pub const Frac = @Int(.unsigned, frac_bits);
         pub const FixedP = FixedPoint;

@@ -73,9 +73,9 @@ fn toggle_next(tog: u2) u2 {
 }
 
 // We use offset-based access for per-EP regs to keep helpers compact.
-const Reg_U32 = microzig.mmio.Mmio(packed struct(u32) { v: u32 = 0 });
-const Reg_U16 = microzig.mmio.Mmio(packed struct(u16) { v: u16 = 0 });
-pub const RegCtrl = microzig.mmio.Mmio(packed struct(u8) {
+const Reg_U32 = microzig.mmio.Mmio(bitpack struct(u32) { v: u32 = 0 });
+const Reg_U16 = microzig.mmio.Mmio(bitpack struct(u16) { v: u16 = 0 });
+pub const RegCtrl = microzig.mmio.Mmio(bitpack struct(u8) {
     RES: u2 = 0,
     _reserved0: u1 = 0,
     TOG: u2 = 0,

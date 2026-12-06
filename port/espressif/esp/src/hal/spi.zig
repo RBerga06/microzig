@@ -50,7 +50,7 @@ pub const SPI = enum(u2) {
         fn get_clock_config(self: Config) u32 {
             // TODO: we can return directly the packed type if we add some patches
             // to regz (not possible rn).
-            const Reg = packed struct(u32) {
+            const Reg = bitpack struct(u32) {
                 CLKCNT_L: u6,
                 CLKCNT_H: u6,
                 CLKCNT_N: u6,

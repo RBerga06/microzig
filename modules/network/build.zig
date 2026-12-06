@@ -11,7 +11,7 @@ pub fn build(b: *std.Build) void {
         usize,
         "mem_size",
         "The size of the heap memory",
-    ) orelse 16 * 1024;
+    ) orelse (16 * 1024);
     const pbuf_pool_size = b.option(
         usize,
         "pbuf_pool_size",
@@ -31,7 +31,7 @@ pub fn build(b: *std.Build) void {
         u16,
         "pbuf_length",
         "The size of each packet buffer in the pool",
-    ) orelse mtu + ethernet_header + pbuf_header_length;
+    ) orelse (mtu + ethernet_header + pbuf_header_length);
 
     if (pbuf_length < mtu + ethernet_header + pbuf_header_length) {
         @panic("Invalid lwip packet buffer length");

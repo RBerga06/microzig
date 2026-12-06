@@ -282,8 +282,8 @@ pub fn MicroBuild(port_select: PortSelect) type {
             /// Enables the following build options for the firmware executable
             /// to support stripping unused symbols in all modes (not just Release):
             ///     exe.link_gc_sections = true;
-            ///     exe.link_data_sections = true;
-            ///     exe.link_function_sections = true;
+            ///     exe.data_sections = true;
+            ///     exe.function_sections = true;
             strip_unused_symbols: bool = true,
 
             /// Unwind tables option for the firmware executable.
@@ -488,8 +488,8 @@ pub fn MicroBuild(port_select: PortSelect) type {
             fw.exe.bundle_ubsan_rt = options.bundle_ubsan_rt orelse target.bundle_ubsan_rt;
 
             fw.exe.link_gc_sections = options.strip_unused_symbols;
-            fw.exe.link_function_sections = options.strip_unused_symbols;
-            fw.exe.link_data_sections = options.strip_unused_symbols;
+            fw.exe.function_sections = options.strip_unused_symbols;
+            fw.exe.data_sections = options.strip_unused_symbols;
             fw.exe.entry = options.entry orelse target.entry orelse .default;
 
             const linker_script_options = options.linker_script orelse target.linker_script;

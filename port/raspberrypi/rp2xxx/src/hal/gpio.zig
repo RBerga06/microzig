@@ -260,7 +260,7 @@ pub const Pin = enum(u6) {
         switch (chip) {
             .RP2040 => extern struct {
                 status: @TypeOf(IO_BANK0.GPIO0_STATUS),
-                ctrl: microzig.mmio.Mmio(packed struct(u32) {
+                ctrl: microzig.mmio.Mmio(bitpack struct(u32) {
                     FUNCSEL: Function,
                     reserved8: u3 = 0,
                     OUTOVER: Override,
@@ -275,7 +275,7 @@ pub const Pin = enum(u6) {
             },
             .RP2350 => extern struct {
                 status: @TypeOf(IO_BANK0.GPIO0_STATUS),
-                ctrl: microzig.mmio.Mmio(packed struct(u32) {
+                ctrl: microzig.mmio.Mmio(bitpack struct(u32) {
                     FUNCSEL: Function,
                     reserved12: u7 = 0,
                     OUTOVER: Override,
@@ -565,7 +565,7 @@ pub const IrqTrigger = struct {
 };
 
 /// Event flags for gpio IRQ events
-pub const IrqEvents = packed struct(u4) {
+pub const IrqEvents = bitpack struct(u4) {
     low: u1 = 0,
     high: u1 = 0,
     fall: u1 = 0,

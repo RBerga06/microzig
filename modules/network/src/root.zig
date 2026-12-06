@@ -102,7 +102,7 @@ pub const Interface = struct {
         const netif: *lwip.netif = netif_c;
         const self: *Self = @fieldParentPtr("netif", netif);
 
-        const new_flags: u16 = (if (self.ready()) @as(u16, 1) else 0) << 8 | netif.flags;
+        const new_flags: u16 = ((if (self.ready()) @as(u16, 1) else 0) << 8) | netif.flags;
         if (self.status_flags == new_flags) return;
         self.status_flags = new_flags;
         log.debug("netif status callback is_link_up: {:<5} is_up: {:<5} ready: {:<5} ip: {s}", .{

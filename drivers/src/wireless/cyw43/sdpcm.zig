@@ -54,7 +54,7 @@ const BROADCOM_OUI: [3]u8 = .{ 0x00, 0x10, 0x18 };
 
 /// SDPCM Header (12 bytes)
 const SDPCM_Header = extern struct {
-    const ChannelAndFlags = packed struct(u8) {
+    const ChannelAndFlags = bitpack struct(u8) {
         channel: u4,
         flags: u4 = 0,
     };
@@ -76,7 +76,7 @@ const SDPCM_Header = extern struct {
 
 /// CDC Header (16 bytes)
 const CDC_Header = extern struct {
-    const Flags = packed struct(u16) {
+    const Flags = bitpack struct(u16) {
         is_error: bool = false,
         is_set: bool,
         _reserved: u10 = 0,
@@ -92,17 +92,17 @@ const CDC_Header = extern struct {
 
 /// BDC Header (4 bytes)
 const BDC_Header = extern struct {
-    const Flags = packed struct(u8) {
+    const Flags = bitpack struct(u8) {
         flags: u4 = 0,
         version: u4,
     };
 
-    const Priority = packed struct(u8) {
+    const Priority = bitpack struct(u8) {
         priority: u3 = 0, // 802.1d priority
         _reserved: u5 = 0,
     };
 
-    const Flags2 = packed struct(u8) {
+    const Flags2 = bitpack struct(u8) {
         interface: u4 = 0,
         _reserved: u4 = 0,
     };

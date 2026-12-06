@@ -397,7 +397,7 @@ pub fn ST77xx_Generic(driver_cfg: DriverConfig, display_cfg: DisplayConfig) type
     };
 }
 
-const MemoryDataAccessControl = packed struct(u8) {
+const MemoryDataAccessControl = bitpack struct(u8) {
     _reserved: u2 = 0,
     mh: HorizontalRefreshOrder = .left_to_right,
     rgb: ColorOrder = .rgb,
@@ -414,7 +414,7 @@ const MemoryDataAccessControl = packed struct(u8) {
         bottom_to_top = 1,
     };
 
-    const AddressOrder = packed struct(u3) {
+    const AddressOrder = bitpack struct(u3) {
         const Self = @This();
         mv: u1,
         mx: u1,

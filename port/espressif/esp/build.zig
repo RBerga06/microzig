@@ -17,10 +17,8 @@ pub fn init(dep: *std.Build.Dependency) ?Self {
 
     const esp32_c3_zig_target: std.Target.Query = .{
         .cpu_arch = .riscv32,
-        .cpu_model = .{ .explicit = &std.Target.riscv.cpu.generic_rv32 },
+        .cpu_model = .{ .explicit = &std.Target.riscv.cpu.rv32imc },
         .cpu_features_add = std.Target.riscv.featureSet(&.{
-            .c,
-            .m,
             .zicsr,
             .zifencei,
         }),

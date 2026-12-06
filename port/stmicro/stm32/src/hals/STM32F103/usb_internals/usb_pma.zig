@@ -4,7 +4,7 @@ const USB = microzig.chip.peripherals.USB;
 const PMA_BASE: u32 = 0x40006000;
 
 //PMA(u16) <==> CPU(u32)
-const PMA_value = packed struct(u32) {
+const PMA_value = bitpack struct(u32) {
     value: u16,
     _reserved: u16 = 0,
 };

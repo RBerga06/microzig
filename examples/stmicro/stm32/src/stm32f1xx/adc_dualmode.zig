@@ -28,7 +28,7 @@ comptime {
     _ = microzig.export_startup();
 }
 
-const AdcData = packed struct(u32) {
+const AdcData = bitpack struct(u32) {
     adc1: u16,
     adc2: u16,
 };

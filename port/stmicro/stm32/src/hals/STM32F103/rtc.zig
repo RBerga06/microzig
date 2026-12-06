@@ -21,7 +21,7 @@ pub const InterruptConfig = struct {
     overflow_interrupt: bool = false,
 };
 
-pub const Events = packed struct(u3) {
+pub const Events = bitpack struct(u3) {
     overflow: bool = false,
     alarm: bool = false,
     second: bool = false,

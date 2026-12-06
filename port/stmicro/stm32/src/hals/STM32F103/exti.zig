@@ -13,7 +13,7 @@ pub const TriggerEdge = enum {
     both,
 };
 
-pub const pendingLine = packed struct(u20) {
+pub const pendingLine = bitpack struct(u20) {
     line_0: u1 = 0,
     line_1: u1 = 0,
     line_2: u1 = 0,

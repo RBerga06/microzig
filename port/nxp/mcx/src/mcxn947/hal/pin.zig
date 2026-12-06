@@ -56,7 +56,7 @@ pub const Pin = enum(u8) {
         return Configurator.default(pin);
     }
 
-    pub const Config = packed struct(u16) {
+    pub const Config = bitpack struct(u16) {
         pull: Pull,
         pull_resistor_strength: Strength, // not supported everywhere
         slew_rate: SlewRate, // same

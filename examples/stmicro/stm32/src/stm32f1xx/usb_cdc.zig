@@ -179,7 +179,7 @@ const Encoding = struct {
     }
 };
 
-const SerialState = packed struct(u8) {
+const SerialState = bitpack struct(u8) {
     DTR: u1,
     RTS: u1,
     _res: u6,

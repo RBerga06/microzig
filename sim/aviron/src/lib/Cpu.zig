@@ -352,7 +352,7 @@ const instructions = struct {
     /// SWAP – Swap Nibbles
     /// Swaps high and low nibbles in a register.
     inline fn swap(cpu: *Cpu, info: isa.opinfo.d5) !void {
-        const Nibbles = packed struct(u8) { low: u4, high: u4 };
+        const Nibbles = bitpack struct(u8) { low: u4, high: u4 };
 
         // R(7:4) ← Rd(3:0), R(3:0) ← Rd(7:4)
         const src: Nibbles = @bitCast(cpu.regs[info.d.num()]);
@@ -1582,7 +1582,7 @@ const instructions = struct {
     }
 };
 
-pub const SREG = packed struct(u8) {
+pub const SREG = bitpack struct(u8) {
     /// Carry Flag
     /// This flag is set when there is a carry in an arithmetic or logic operation, and is cleared otherwise.
     c: bool,
@@ -1648,7 +1648,7 @@ pub const SREG = packed struct(u8) {
     }
 };
 
-const Bits8 = packed struct(u8) {
+const Bits8 = bitpack struct(u8) {
     b0: bool,
     b1: bool,
     b2: bool,

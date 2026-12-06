@@ -73,26 +73,26 @@ pub const HTS221 = struct {
         Avg512,
     };
 
-    const CTRL_REG1 = packed struct(u8) {
+    const CTRL_REG1 = bitpack struct(u8) {
         ODR: ODR,
         BDU: u1,
         reserved0: u4,
         PD: u1,
     };
 
-    const STATUS_REG = packed struct(u8) {
+    const STATUS_REG = bitpack struct(u8) {
         T_DA: u1,
         H_DA: u1,
         reserved0: u6,
     };
 
-    const AV_CONF = packed struct(u8) {
+    const AV_CONF = bitpack struct(u8) {
         AVGH: AVGH,
         AVGT: AVGT,
         reserved0: u2,
     };
 
-    const T01_DEGC_MSB = packed struct(u8) {
+    const T01_DEGC_MSB = bitpack struct(u8) {
         T0MSB: i2,
         T1MSB: i2,
         reserved0: u4,

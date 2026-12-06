@@ -99,7 +99,7 @@ pub fn main() !void {
 
 const tick_interval_ms = 50;
 
-var wakeup_source: packed struct {
+var wakeup_source: bitpack struct {
     wifi: bool = false,
     tick: bool = false,
 } = .{};

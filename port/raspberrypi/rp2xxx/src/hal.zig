@@ -140,7 +140,7 @@ pub fn get_cpu_id() u32 {
     return SIO.CPUID.read().CPUID;
 }
 
-pub const ChipId = packed struct(u32) {
+pub const ChipId = bitpack struct(u32) {
     /// The stop bit that terminates the JEP-106 manufacturer code.
     stop_bit: bool,
 

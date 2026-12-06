@@ -158,7 +158,7 @@ pub inline fn wfe(comptime chip: anytype) void {
 }
 
 pub const csr_types = struct {
-    pub const intsyscr = packed struct(u32) {
+    pub const intsyscr = bitpack struct(u32) {
         /// [0] Hardware stack enable
         hwstken: u1,
         /// [1] Interrupt nesting enable

@@ -12,7 +12,7 @@ pub const Error = error{
     BufferOverflow,
 };
 
-pub const ChannelEvent = packed struct(u4) {
+pub const ChannelEvent = bitpack struct(u4) {
     pending_event: bool,
     transfer_complete: bool,
     half_transfer: bool,

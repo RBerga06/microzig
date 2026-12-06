@@ -26,7 +26,7 @@ pub const TMP117 = struct {
         device_id = 0x0F,
     };
 
-    pub const Configuration = packed struct {
+    pub const Configuration = bitpack struct {
         reserved0: u1 = 0,
         Soft_Reset: bool = false,
         DR: u1 = 0,
@@ -41,7 +41,7 @@ pub const TMP117 = struct {
         HIGH_Alert: bool = false,
     };
 
-    pub const DeviceId = packed struct {
+    pub const DeviceId = bitpack struct {
         device_id: u12,
         revision: u4,
     };

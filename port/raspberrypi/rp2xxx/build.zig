@@ -108,11 +108,8 @@ pub fn init(dep: *std.Build.Dependency) ?Self {
         } },
         .zig_target = .{
             .cpu_arch = .riscv32,
-            .cpu_model = .{ .explicit = &std.Target.riscv.cpu.generic_rv32 },
+            .cpu_model = .{ .explicit = &std.Target.riscv.cpu.rv32imac },
             .cpu_features_add = std.Target.riscv.featureSet(&.{
-                .a,
-                .m,
-                .c,
                 .zba,
                 .zbb,
                 .zbs,

@@ -50,7 +50,7 @@ const SDP_Header = extern struct {
         data = 2,
     };
 
-    const ChanFlags = packed struct(u8) {
+    const ChanFlags = bitpack struct(u8) {
         chan: Chan,
         flags: u4 = 0,
     };
@@ -276,7 +276,7 @@ pub const Response = struct {
     }
 };
 
-pub const Security = packed struct {
+pub const Security = bitpack struct {
     wep_psk: bool = false,
     wpa: bool = false,
     wpa2: bool = false,

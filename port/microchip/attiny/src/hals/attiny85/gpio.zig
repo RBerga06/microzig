@@ -32,7 +32,7 @@ pub fn pin(port: Port, num: u3) Pin {
     return .{ .port = port, .num = num };
 }
 
-pub const Pin = packed struct(u4) {
+pub const Pin = bitpack struct(u4) {
     port: Port,
     num: u3,
 

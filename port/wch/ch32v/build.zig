@@ -43,7 +43,7 @@ const BaseChip = struct {
             .preferred_binary_format = .binary,
             .zig_target = std.Target.Query{
                 .cpu_arch = .riscv32,
-                .cpu_model = .{ .explicit = &std.Target.riscv.cpu.generic },
+                .cpu_model = .{ .explicit = &std.Target.riscv.cpu.rv32i },
                 .cpu_features_add = self.cpu_features,
                 .os_tag = .freestanding,
                 .abi = .eabi,
