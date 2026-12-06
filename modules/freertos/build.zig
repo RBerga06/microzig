@@ -222,7 +222,7 @@ pub fn build(b: *std.Build) void {
         freertos_lib.addCMacro(macro.name, macro.value);
     }
 
-    const t: Translator = .init(translate_c, .{
+    const t: Translator = .init(b, translate_c, .{
         .c_source_file = b.path("include/microzig_freertos.h"),
         .target = target,
         .optimize = optimize,
